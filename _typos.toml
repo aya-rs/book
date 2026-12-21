@@ -1,0 +1,12 @@
+# https://github.com/crate-ci/typos/blob/master/docs/reference.md
+[default]
+extend-ignore-identifiers-re = [
+  "^AF_PACKETv4$", # PACKE
+]
+
+[files]
+extend-exclude = [
+  # Generated bindings.
+  "vmlinux.rs",
+  "examples/target",
+]

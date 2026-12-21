@@ -65,7 +65,7 @@ jobs:
 
       - uses: taiki-e/install-action@v2
         with:
-          tool: bpf-linker,mdbook,mdbook-mermaid
+          tool: bpf-linker,mdbook,mdbook-mermaid,typos-cli
 
       # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsparallel
       - parallel:
@@ -74,6 +74,8 @@ jobs:
               globs: |
                 **/*.md
                 !examples/target
+
+          - run: typos
 
           - name: Build and test the book
             run: |
