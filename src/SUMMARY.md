@@ -7,6 +7,7 @@
     - [Hello XDP!](book/start/hello-xdp.md)
     - [Parsing Packets](book/start/parsing-packets.md)
     - [Dropping Packets](book/start/dropping-packets.md)
+    - [Getting Data to User Space](book/start/getting-data-to-user-space.md)
   - [Working With Aya](book/aya/index.md)
     - [Program Lifecycle](book/aya/lifecycle.md)
     - [Reading Values From A Context](book/aya/context.md)
