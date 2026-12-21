@@ -34,6 +34,16 @@ created by aya-log).
   (IPv6) values, extract and print the src and destination addresses using
   aya-log `info!` macro.
 
+The `sock` and `sock_common` types come from `kprobetcp-ebpf/src/vmlinux.rs`,
+Rust bindings to the kernel's types generated with aya-tool:
+
+> If you are not familiar with aya-tool, please refer to
+> [this section](../aya/aya-tool.md).
+
+```console
+aya-tool generate sock > kprobetcp-ebpf/src/vmlinux.rs
+```
+
 Here's how the eBPF code looks like:
 
 ```rust,ignore
