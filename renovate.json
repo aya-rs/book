@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["schedule:weekly"],
+  "enabledManagers": ["cargo", "github-actions"],
+  "separateMajorMinor": false,
+  "packageRules": [
+    {
+      "matchManagers": ["cargo"],
+      "minimumReleaseAge": "3 days",
+      "groupName": "cargo-crates"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "extends": ["schedule:monthly"],
+      "minimumReleaseAge": "3 days",
+      "groupName": "github-actions"
+    },
+    {
+      "description": "Keep runner image selection explicit, as with Dependabot.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["github-runner"],
+      "enabled": false
+    }
+  ]
+}
