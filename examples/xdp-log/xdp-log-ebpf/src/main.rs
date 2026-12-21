@@ -49,6 +49,11 @@ fn try_xdp_log(ctx: XdpContext) -> Result<u32, ()> {
     let ipv4hdr: *const Ipv4Hdr = ptr_at(&ctx, EthHdr::LEN)?;
     let source_addr = u32::from_be_bytes(unsafe { (*ipv4hdr).src_addr });
 
+    // Only the first fragment of a packet carries the TCP or UDP header.
+    if unsafe { (*ipv4hdr).frag_offset() } != 0 {
+        return Ok(xdp_action::XDP_PASS);
+    }
+
     let proto = unsafe { (*ipv4hdr).proto() }
         .map_err(|IpError::InvalidProto(_proto)| ())?;
 
