@@ -54,18 +54,23 @@ fn try_xdp_log(ctx: XdpContext) -> Result<u32, ()> {
         return Ok(xdp_action::XDP_PASS);
     }
 
+    // The IPv4 header can be longer than `Ipv4Hdr::LEN` if it has options.
+    let ip_header_len = usize::from(unsafe { (*ipv4hdr).ihl() });
+    if ip_header_len < Ipv4Hdr::LEN {
+        return Ok(xdp_action::XDP_PASS);
+    }
+    let transport_offset = EthHdr::LEN + ip_header_len;
+
     let proto = unsafe { (*ipv4hdr).proto() }
         .map_err(|IpError::InvalidProto(_proto)| ())?;
 
     let source_port = match proto {
         IpProto::Tcp => {
-            let tcphdr: *const TcpHdr =
-                ptr_at(&ctx, EthHdr::LEN + Ipv4Hdr::LEN)?;
+            let tcphdr: *const TcpHdr = ptr_at(&ctx, transport_offset)?;
             u16::from_be_bytes(unsafe { (*tcphdr).source })
         }
         IpProto::Udp => {
-            let udphdr: *const UdpHdr =
-                ptr_at(&ctx, EthHdr::LEN + Ipv4Hdr::LEN)?;
+            let udphdr: *const UdpHdr = ptr_at(&ctx, transport_offset)?;
             unsafe { (*udphdr).src_port() }
         }
         _ => return Ok(xdp_action::XDP_PASS),
