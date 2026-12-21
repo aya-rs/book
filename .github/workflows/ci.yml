@@ -14,6 +14,8 @@ on:
   schedule:
     - cron: 00 4 * * *
 
+  workflow_dispatch:
+
 env:
   CARGO_TERM_COLOR: always
 
@@ -21,44 +23,63 @@ permissions: {}
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: useblacksmith/checkout@v1
 
-      - uses: DavidAnson/markdownlint-cli2-action@v24
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          globs: '**/*.md'
+          components: clippy
+
+      # Before nightly is installed so that the cache key doesn't change with
+      # every nightly.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            examples/aya-tool -> ../target
+            examples/cgroup-skb-egress -> ../target
+            examples/fentry-fork -> ../target
+            examples/kprobetcp -> ../target
+            examples/lsm-nice -> ../target
+            examples/tc-egress -> ../target
+            examples/tracepoint -> ../target
+            examples/xdp-drop -> ../target
+            examples/xdp-hello -> ../target
+            examples/xdp-log -> ../target
+          # rust-cache would prune the shared target directory to each
+          # workspace's own dependencies in turn, deleting the others' and the
+          # eBPF builds' `core`; cache it as a plain directory instead.
+          cache-targets: false
+          cache-directories: examples/target
 
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: rustfmt,rust-src
 
-      # Installed *after* nightly so it is the default.
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            examples/aya-tool
-            examples/cgroup-skb-egress
-            examples/kprobetcp
-            examples/lsm-nice
-            examples/tc-egress
-            examples/xdp-drop
-            examples/xdp-hello
-            examples/xdp-log
+      - run: rustup default stable
 
       - uses: taiki-e/install-action@v2
         with:
           tool: bpf-linker,mdbook,mdbook-mermaid
 
-      - run: mdbook-mermaid install .
-      - run: mdbook build
-      - run: mdbook test
+      # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsparallel
+      - parallel:
+          - uses: DavidAnson/markdownlint-cli2-action@v24
+            with:
+              globs: |
+                **/*.md
+                !examples/target
 
-      - name: Check Examples
-        working-directory: examples
-        run: ./test.sh
+          - name: Build and test the book
+            run: |
+              set -euxo pipefail
+              mdbook-mermaid install .
+              mdbook build
+              mdbook test
+
+          - name: Lint examples
+            run: examples/test.sh lint
+
+          - name: Build examples
+            run: examples/test.sh build
