@@ -29,7 +29,7 @@ packet:
 
 ## AF_XDP
 
-Along with XDP, a new address familiy entered in the Linux kernel, starting at
+Along with XDP, a new address family entered in the Linux kernel, starting at
 4.18. `AF_XDP`, formerly known as `AF_PACKETv4` (which was never included in
 the mainline kernel), is a raw socket optimized for high performance packet
 processing and allows zero-copy between kernel and applications. As the socket

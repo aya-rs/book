@@ -1,7 +1,7 @@
 # Getting Started
 
 This getting started guide will help you use the Rust
-Programming Language and Aya library to build extended Berkley Packet Filter (eBPF)
+Programming Language and Aya library to build extended Berkeley Packet Filter (eBPF)
 programs.
 
 ## Who Aya Is For
