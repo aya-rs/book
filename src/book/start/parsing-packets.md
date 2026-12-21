@@ -42,7 +42,9 @@ called `ptr_at`. The function ensures that before we access any packet data, we
 insert the bound checks which are required by the verifier.
 
 To compute the offset of each header, we use the header sizes that
-`network-types` provides, such as `EthHdr::LEN` and `Ipv4Hdr::LEN`.
+`network-types` provides, such as `EthHdr::LEN`. The IPv4 header is the
+exception: options can make it longer than `Ipv4Hdr::LEN`, so we use the
+header length from the IPv4 header itself to find the TCP or UDP header.
 
 > [!TIP]
 > As there is limited stack space in eBPF programs, it's more memory efficient
