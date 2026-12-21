@@ -51,7 +51,7 @@ the police, the program is going to lookup the destination IP address in that
 map. If the map entry for that address exists, we are going to drop the packet
 by returning `0`. Otherwise, we are going to accept it by returning `1`.
 
-Here's how the eBPF code looks like:
+Here's what the eBPF code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/cgroup-skb-egress/cgroup-skb-egress-ebpf/src/main.rs}}
@@ -68,7 +68,7 @@ cgroup and then populate the map with an address to block.
 
 In this example, we'll block all egress traffic going to `1.1.1.1`.
 
-Here's how the code looks like:
+Here's what the code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/cgroup-skb-egress/cgroup-skb-egress/src/main.rs}}

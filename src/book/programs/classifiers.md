@@ -52,7 +52,7 @@ Classifier programs and qdisc filters.
 > sure that you want your program to have a precedence over the other programs
 > or filters.
 
-Here's how the eBPF code looks like:
+Here's what the eBPF code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/tc-egress/tc-egress-ebpf/src/main.rs}}
@@ -69,7 +69,7 @@ given network interface and then populate the map with an address to block.
 
 In this example, we'll block all egress traffic going to `1.1.1.1`.
 
-Here's how the code looks like:
+Here's what the code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/tc-egress/tc-egress/src/main.rs}}

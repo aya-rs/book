@@ -48,7 +48,7 @@ output focused on process creation we filter out callers that pass the
   calls we print the parent PID (and, on exit, the child PID) using the
   aya-log `info!` macro.
 
-Here's how the eBPF code looks like:
+Here's what the eBPF code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/fentry-fork/fentry-fork-ebpf/src/main.rs}}
@@ -64,7 +64,7 @@ to its BTF type id, and the kernel uses that id to find the function's
 address and signature, so it can build a trampoline and verify your
 argument accesses.
 
-Here's how the code looks like:
+Here's what the code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/fentry-fork/fentry-fork/src/main.rs}}

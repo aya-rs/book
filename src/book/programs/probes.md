@@ -44,7 +44,7 @@ Rust bindings to the kernel's types generated with aya-tool:
 aya-tool generate sock > kprobetcp-ebpf/src/vmlinux.rs
 ```
 
-Here's how the eBPF code looks like:
+Here's what the eBPF code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/kprobetcp/kprobetcp-ebpf/src/main.rs}}
@@ -55,7 +55,7 @@ Here's how the eBPF code looks like:
 The purpose of the userspace code is to load the eBPF program and attach it to the
 `tcp_connect` function.
 
-Here's how the code looks like:
+Here's what the code looks like:
 
 ```rust,ignore
 {{#include ../../../examples/kprobetcp/kprobetcp/src/main.rs}}
