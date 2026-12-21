@@ -1,0 +1,13 @@
+[workspace]
+members = ["xdp-ringbuf", "xdp-ringbuf-common", "xdp-ringbuf-ebpf"]
+
+resolver = "2"
+
+default-members = ["xdp-ringbuf", "xdp-ringbuf-common"]
+
+[workspace.package]
+edition = "2024"
+
+[profile.release.package.xdp-ringbuf-ebpf]
+debug = 2
+codegen-units = 1
