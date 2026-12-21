@@ -1,8 +1,7 @@
 # kprobetcp
 
-A test eBPF Aya-based Rust program that attached a bpf handler to kprobe on
-`tcp_connect` and prints the source and destination IP addreses from the
-sockets for the TCP connections (IPv4 and IPv6).
+A kprobe attached to `tcp_connect` that logs the source and destination
+addresses of each outgoing TCP connection, for both IPv4 and IPv6.
 
 ## Prerequisites
 

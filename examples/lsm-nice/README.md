@@ -1,5 +1,8 @@
 # lsm-nice
 
+An LSM program attached to the `task_setnice` hook that denies setting a
+negative nice value for a chosen process.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`

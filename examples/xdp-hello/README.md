@@ -1,5 +1,8 @@
 # xdp-hello
 
+A minimal XDP program that logs a line for every packet it receives and
+passes it on.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`

@@ -1,5 +1,8 @@
 # xdp-log
 
+An XDP program that logs the source address and port of each incoming
+TCP and UDP packet.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`

@@ -1,5 +1,8 @@
 # tracepoint
 
+A tracepoint program attached to `syscalls/sys_enter_execve` that logs
+the command and filename of every `execve` call.
+
 ## Prerequisites
 
 1. stable rust toolchains: `rustup toolchain install stable`

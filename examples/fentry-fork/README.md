@@ -1,9 +1,8 @@
 # fentry-fork
 
-A test eBPF Aya-based Rust program that attaches fentry and fexit handlers
-to `kernel_clone` and prints the PID of the process that creates a new
-process and the PID of the newly created process (excluding thread
-creation).
+An fentry/fexit program pair attached to `kernel_clone` that logs the PID
+of each process that creates a new process and the PID of the new process
+(excluding thread creation).
 
 ## Prerequisites
 

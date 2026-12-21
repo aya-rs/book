@@ -1,5 +1,9 @@
 # myapp
 
+An LSM program attached to the `task_alloc` hook that records the PID of
+each new task in a map. It reads `task_struct` through bindings generated
+with `aya-tool`.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`
