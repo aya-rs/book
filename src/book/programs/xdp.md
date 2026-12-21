@@ -74,7 +74,11 @@ The [Dropping Packets][dropping-packets] chapter walks through a complete XDP
 program that drops packets coming from IP addresses in a blocklist that user
 space fills in.
 
+[Redirecting with AF_XDP][xdp-redirect] shows how to hand packets to user space
+with `XDP_REDIRECT` and an `AF_XDP` socket.
+
 [af-xdp]: https://www.kernel.org/doc/html/latest/networking/af_xdp.html
 [kernel-documentation]: https://www.kernel.org/doc/html/latest/networking/af_xdp.html
 [cilium-xdp]: https://docs.cilium.io/en/latest/bpf/progtypes/#xdp
 [dropping-packets]: ../start/dropping-packets.md
+[xdp-redirect]: xdp-redirect.md

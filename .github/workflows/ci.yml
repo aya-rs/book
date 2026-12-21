@@ -47,6 +47,7 @@ jobs:
             examples/xdp-drop
             examples/xdp-hello
             examples/xdp-log
+            examples/xdp-redirect
           # test.sh puts all the examples' build output in examples/target.
           # Cache it as a plain directory: as a workspace target, rust-cache
           # would prune it to each workspace's dependencies in turn, deleting
