@@ -1,5 +1,8 @@
 # cgroup-skb-egress
 
+A cgroup SKB program that drops egress packets from a cgroup when their
+destination address is in a blocklist map populated from user space.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`

@@ -1,5 +1,8 @@
 # xdp-drop
 
+An XDP program that drops incoming packets whose source address is in a
+blocklist map populated from user space, and logs each decision.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`

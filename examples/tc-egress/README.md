@@ -1,5 +1,8 @@
 # tc-egress
 
+A TC classifier that drops egress packets whose destination address is in
+a blocklist map populated from user space, and logs each decision.
+
 ## Prerequisites
 
 1. Install a rust stable toolchain: `rustup install stable`
