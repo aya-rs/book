@@ -16,7 +16,7 @@ fn main() {
 
         let program: &mut Xdp = bpf.program_mut("xdp").unwrap().try_into().unwrap();
         // (2)
-        program.load()?;
+        program.load(None)?;
         // (3)
         program.attach(c"eth0", XdpMode::default()).unwrap();
     }

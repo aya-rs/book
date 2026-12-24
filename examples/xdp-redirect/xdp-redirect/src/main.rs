@@ -359,7 +359,7 @@ async fn main() -> anyhow::Result<()> {
     // ANCHOR: main
     let program: &mut Xdp =
         bpf.program_mut("xdp_redirect").unwrap().try_into()?;
-    program.load()?;
+    program.load(None)?;
     program.attach(&iface, XdpMode::default())
         .context("failed to attach the XDP program with default mode - try changing XdpMode::default() to XdpMode::Skb")?;
 

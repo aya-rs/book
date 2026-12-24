@@ -35,7 +35,7 @@ async fn main() -> Result<(), anyhow::Error> {
     )))?;
     let program: &mut Xdp =
         bpf.program_mut("xdp_ringbuf").unwrap().try_into()?;
-    program.load()?;
+    program.load(None)?;
     program.attach(&opt.iface, XdpMode::default())
         .context("failed to attach the XDP program with default mode - try changing XdpMode::default() to XdpMode::Skb")?;
 
