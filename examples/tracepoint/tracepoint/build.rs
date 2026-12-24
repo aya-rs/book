@@ -1,5 +1,7 @@
 use anyhow::{Context as _, anyhow};
 use aya_build::Toolchain;
+// Unused, but makes cargo rerun this script; see Cargo.toml.
+use tracepoint_ebpf as _;
 
 fn main() -> anyhow::Result<()> {
     let cargo_metadata::Metadata { packages, .. } =

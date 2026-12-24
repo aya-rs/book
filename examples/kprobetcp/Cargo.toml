@@ -1,9 +1,9 @@
 [workspace]
-members = ["kprobetcp", "kprobetcp-common", "kprobetcp-ebpf"]
+members = ["kprobetcp", "kprobetcp-ebpf"]
 
 resolver = "2"
 
-default-members = ["kprobetcp", "kprobetcp-common"]
+default-members = ["kprobetcp"]
 
 [workspace.package]
 edition = "2024"
