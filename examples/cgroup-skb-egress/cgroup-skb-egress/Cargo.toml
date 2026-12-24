@@ -6,7 +6,6 @@ publish = false
 
 [dependencies]
 aya = { git = "https://github.com/aya-rs/aya" }
-aya-log = { git = "https://github.com/aya-rs/aya" }
 cgroup-skb-egress-common = { path = "../cgroup-skb-egress-common", features = [
   "user",
 ] }

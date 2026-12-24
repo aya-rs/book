@@ -1,9 +1,9 @@
 [workspace]
-members = ["xdp-hello", "xdp-hello-common", "xdp-hello-ebpf"]
+members = ["xdp-hello", "xdp-hello-ebpf"]
 
 resolver = "2"
 
-default-members = ["xdp-hello", "xdp-hello-common"]
+default-members = ["xdp-hello"]
 
 [workspace.package]
 edition = "2024"

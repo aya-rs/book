@@ -1,9 +1,9 @@
 [workspace]
-members = ["xdp-drop", "xdp-drop-common", "xdp-drop-ebpf"]
+members = ["xdp-drop", "xdp-drop-ebpf"]
 
 resolver = "2"
 
-default-members = ["xdp-drop", "xdp-drop-common"]
+default-members = ["xdp-drop"]
 
 [workspace.package]
 edition = "2024"

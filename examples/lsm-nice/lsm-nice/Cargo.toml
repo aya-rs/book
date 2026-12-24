@@ -7,7 +7,6 @@ publish = false
 [dependencies]
 aya = { git = "https://github.com/aya-rs/aya" }
 aya-log = { git = "https://github.com/aya-rs/aya" }
-lsm-nice-common = { path = "../lsm-nice-common", features = ["user"] }
 anyhow = "1"
 
 log = "0.4"

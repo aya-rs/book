@@ -4,8 +4,6 @@ version = "0.1.0"
 edition.workspace = true
 
 [dependencies]
-tracepoint-common = { path = "../tracepoint-common", features = ["user"] }
-
 anyhow = { workspace = true, default-features = true }
 aya = { workspace = true }
 aya-log = { workspace = true }
