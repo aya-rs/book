@@ -23,6 +23,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 target="${PWD}/target"
 export AYA_BUILD_TARGET_DIR="${AYA_BUILD_TARGET_DIR:-${target}/aya-build}"
 
+# Fail on warnings from rustc, clippy and cargo itself.
+cargo_args=(--config 'build.warnings="deny"')
+
 workspaces=()
 for dir in */; do
   dir="${dir%/}"
@@ -40,7 +43,11 @@ lint() {
       cargo +nightly fmt --check
       # `-C panic=abort` because "unwinding panics are not supported without
       # std"; ebpf programs are `#[no_std]` binaries.
-      cargo clippy -- --deny warnings -C panic=abort
+      cargo clippy "${cargo_args[@]}" -- -C panic=abort
+      # The eBPF crates aren't default members: clippy has to check them for a
+      # BPF target.
+      cargo +nightly clippy "${cargo_args[@]}" --package '*-ebpf' \
+        --target bpfel-unknown-none -Z build-std=core
     )
   done
 }
@@ -59,7 +66,7 @@ build() {
     (
       set -x
       cd "${dir}"
-      cargo build
+      cargo build "${cargo_args[@]}"
     )
   done
 }

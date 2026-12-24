@@ -18,7 +18,7 @@ static EVENTS: PerfEventArray<PacketLog> = PerfEventArray::new(0);
 static BLOCKLIST: HashMap<u32, u32> = HashMap::with_max_entries(1024, 0);
 
 #[cgroup_skb]
-pub fn cgroup_skb_egress(ctx: SkBuffContext) -> i32 {
+fn cgroup_skb_egress(ctx: SkBuffContext) -> i32 {
     try_cgroup_skb_egress(ctx).unwrap_or(0)
 }
 

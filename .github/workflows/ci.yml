@@ -60,7 +60,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@nightly
         with:
-          components: rustfmt,rust-src
+          components: clippy,rustfmt,rust-src
 
       - run: rustup default stable
 

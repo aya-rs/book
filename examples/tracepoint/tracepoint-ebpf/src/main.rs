@@ -1,7 +1,5 @@
 #![no_std]
 #![no_main]
-// TODO(https://github.com/rust-lang/rust/issues/139984): remove.
-#![feature(cstr_display)]
 
 use aya_ebpf::{
     EbpfContext,

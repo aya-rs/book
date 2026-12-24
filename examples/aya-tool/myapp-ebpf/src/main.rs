@@ -40,7 +40,7 @@ unsafe fn try_task_alloc(ctx: LsmContext) -> Result<i32, i32> {
         ((*task).pid, ctx.arg(1), ctx.arg(2))
     };
     // Save the PID of a new process in map.
-    PROCESSES.insert(&pid, &pid, 0).map_err(|e| e as i32)?;
+    PROCESSES.insert(&pid, &pid, 0)?;
 
     // Handle results of previous LSM programs.
     if retval != 0 {

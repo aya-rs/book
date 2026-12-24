@@ -1,9 +1,9 @@
 [workspace]
-members = ["xdp-log", "xdp-log-common", "xdp-log-ebpf"]
+members = ["xdp-log", "xdp-log-ebpf"]
 
 resolver = "2"
 
-default-members = ["xdp-log", "xdp-log-common"]
+default-members = ["xdp-log"]
 
 [workspace.package]
 edition = "2024"
