@@ -1,9 +1,9 @@
 [workspace]
-members = ["tc-egress", "tc-egress-common", "tc-egress-ebpf"]
+members = ["tc-egress", "tc-egress-ebpf"]
 
 resolver = "2"
 
-default-members = ["tc-egress", "tc-egress-common"]
+default-members = ["tc-egress"]
 
 [workspace.package]
 edition = "2024"

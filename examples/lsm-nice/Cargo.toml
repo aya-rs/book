@@ -1,9 +1,9 @@
 [workspace]
-members = ["lsm-nice", "lsm-nice-common", "lsm-nice-ebpf"]
+members = ["lsm-nice", "lsm-nice-ebpf"]
 
 resolver = "2"
 
-default-members = ["lsm-nice", "lsm-nice-common"]
+default-members = ["lsm-nice"]
 
 [workspace.package]
 edition = "2024"

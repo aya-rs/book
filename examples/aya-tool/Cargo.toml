@@ -1,9 +1,9 @@
 [workspace]
-members = ["myapp", "myapp-common", "myapp-ebpf"]
+members = ["myapp", "myapp-ebpf"]
 
 resolver = "2"
 
-default-members = ["myapp", "myapp-common"]
+default-members = ["myapp"]
 
 [workspace.package]
 edition = "2024"

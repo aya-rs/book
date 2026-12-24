@@ -7,7 +7,6 @@ publish = false
 [dependencies]
 aya = { git = "https://github.com/aya-rs/aya" }
 aya-log = { git = "https://github.com/aya-rs/aya" }
-xdp-log-common = { path = "../xdp-log-common", features = ["user"] }
 anyhow = "1"
 clap = { version = "4.1", features = ["derive"] }
 log = "0.4"
