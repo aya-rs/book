@@ -69,9 +69,13 @@ flowchart TB
 
 With debug information and `--btf` enabled, `bpf-linker` also emits BTF.
 Before emission, it adjusts Rust debug information for kernel BTF compatibility.
-For example, kernels that require C-style BTF type names would reject Rust
-names such as `Foo<u8>`, so `bpf-linker` rewrites them. See the
-[upstream discussion][linker-btf-fixups] for details of these fixes.
+For example, it rewrites Rust type names as C-compatible identifiers.
+See the [upstream discussion][linker-btf-fixups] for details of these fixes.
+
+Linux 7.4 [relaxed BTF name validation][kernel-btf-names] to accept any printable
+character, so the kernel now accepts type names such as `Foo<u8>` unchanged.
+The existing name length limit still applies. `bpf-linker` continues to rewrite
+names for compatibility with older kernels.
 
 The same `--btf` option enables CO-RE relocation emission, but this depends on
 the compiler preserving the required type and field access information.
@@ -128,4 +132,5 @@ exist, allowing programs to choose explicit fallbacks. See the
 [rust-tracking]: https://github.com/rust-lang/rust/issues/160616
 [bpf-linker]: https://github.com/aya-rs/bpf-linker#overview
 [linker-btf-fixups]: https://github.com/rust-lang/rust/issues/135175#issuecomment-5306294099
+[kernel-btf-names]: https://github.com/torvalds/linux/commit/bed1986a1932942e9db17fbdb2a19d0c4160a1f5
 [linker-llvm]: https://github.com/aya-rs/bpf-linker/blob/main/BUILDING.md#llvm
